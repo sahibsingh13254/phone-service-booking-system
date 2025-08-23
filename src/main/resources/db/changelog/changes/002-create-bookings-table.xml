@@ -1,18 +1,31 @@
-<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
-                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-                   http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
 
-    <changeSet id="2" author="sahib">
+    <changeSet id="002" author="sahib" failOnError="false">
         <createTable tableName="bookings">
-            <column name="id" type="BIGSERIAL">
+            <column name="id" type="BIGINT" autoIncrement="true">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
-            <column name="service_type" type="VARCHAR(255)"/>
-            <column name="status" type="VARCHAR(50)"/>
             <column name="customer_id" type="BIGINT">
-                <constraints nullable="false" foreignKeyName="fk_booking_user" references="users(id)"/>
+                <constraints nullable="false" foreignKeyName="fk_booking_customer"
+                             references="users(id)"/>
             </column>
+            <column name="technician_id" type="BIGINT">
+                <constraints nullable="true" foreignKeyName="fk_booking_technician"
+                             references="users(id)"/>
+            </column>
+            <column name="service_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_booking_service"
+                             references="services(id)"/>
+            </column>
+            <column name="booking_date" type="TIMESTAMP"/>
+            <column name="scheduled_date" type="TIMESTAMP"/>
+            <column name="status" type="VARCHAR(20)"/>
         </createTable>
     </changeSet>
+
 </databaseChangeLog>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005" author="sahib">
+        <insert tableName="services">
+            <column name="name" value="Screen Repair"/>
+            <column name="description" value="Replace cracked or broken phone screens"/>
+            <column name="price" value="149.99"/>
+        </insert>
+        <insert tableName="services">
+            <column name="name" value="Battery Replacement"/>
+            <column name="description" value="Swap degraded battery with a new one"/>
+            <column name="price" value="79.99"/>
+        </insert>
+        <insert tableName="services">
+            <column name="name" value="Water Damage Diagnostic"/>
+            <column name="description" value="Inspect and diagnose water damage issues"/>
+            <column name="price" value="59.99"/>
+        </insert>
+        <insert tableName="services">
+            <column name="name" value="Charging Port Repair"/>
+            <column name="description" value="Fix charging port connection problems"/>
+            <column name="price" value="89.99"/>
+        </insert>
+        <insert tableName="services">
+            <column name="name" value="Back Glass Replacement"/>
+            <column name="description" value="Replace cracked back glass panel"/>
+            <column name="price" value="129.99"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

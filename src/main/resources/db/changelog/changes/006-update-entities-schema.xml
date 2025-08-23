@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Update users table -->
+    <changeSet id="006-001-update-users-table" author="system">
+        <addColumn tableName="users">
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="users">
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        
+        <!-- Update role column to use enum -->
+        <sql>ALTER TABLE users ALTER COLUMN role TYPE VARCHAR(20);</sql>
+        <sql>ALTER TABLE users ADD CONSTRAINT chk_user_role CHECK (role IN ('CUSTOMER', 'TECHNICIAN', 'ADMIN'));</sql>
+    </changeSet>
+
+    <!-- Update services table -->
+    <changeSet id="006-002-update-services-table" author="system">
+        <addColumn tableName="services">
+            <column name="category" type="VARCHAR(100)"/>
+        </addColumn>
+        <addColumn tableName="services">
+            <column name="device_type" type="VARCHAR(100)"/>
+        </addColumn>
+        <addColumn tableName="services">
+            <column name="estimated_duration" type="INTEGER"/>
+        </addColumn>
+        <addColumn tableName="services">
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="services">
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="services">
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <!-- Update bookings table -->
+    <changeSet id="006-003-update-bookings-table" author="system">
+        <addColumn tableName="bookings">
+            <column name="estimated_completion_date" type="timestamp"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="actual_completion_date" type="timestamp"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="issue_description" type="VARCHAR(500)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="device_model" type="VARCHAR(100)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="device_brand" type="VARCHAR(100)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="total_amount" type="DECIMAL(10,2)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="advance_amount" type="DECIMAL(10,2)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="notes" type="VARCHAR(1000)"/>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="bookings">
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+        
+        <!-- Update status column to use enum -->
+        <sql>ALTER TABLE bookings ALTER COLUMN status TYPE VARCHAR(20);</sql>
+        <sql>ALTER TABLE bookings ADD CONSTRAINT chk_booking_status CHECK (status IN ('PENDING', 'CONFIRMED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'RESCHEDULED'));</sql>
+    </changeSet>
+
+    <!-- Create devices table -->
+    <changeSet id="006-004-create-devices-table" author="system">
+        <createTable tableName="devices">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="brand" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="model" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="color" type="VARCHAR(100)"/>
+            <column name="storage" type="VARCHAR(50)"/>
+            <column name="ram" type="VARCHAR(50)"/>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="timestamp" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <addUniqueConstraint tableName="devices" columnNames="brand, model" constraintName="uk_device_brand_model"/>
+    </changeSet>
+
+    <!-- Add indexes for better performance -->
+    <changeSet id="006-005-add-indexes" author="system">
+        <createIndex tableName="users" indexName="idx_users_email">
+            <column name="email"/>
+        </createIndex>
+        <createIndex tableName="users" indexName="idx_users_phone">
+            <column name="phone"/>
+        </createIndex>
+        <createIndex tableName="users" indexName="idx_users_role">
+            <column name="role"/>
+        </createIndex>
+        
+        <createIndex tableName="services" indexName="idx_services_category">
+            <column name="category"/>
+        </createIndex>
+        <createIndex tableName="services" indexName="idx_services_device_type">
+            <column name="device_type"/>
+        </createIndex>
+        <createIndex tableName="services" indexName="idx_services_is_active">
+            <column name="is_active"/>
+        </createIndex>
+        
+        <createIndex tableName="bookings" indexName="idx_bookings_customer_id">
+            <column name="customer_id"/>
+        </createIndex>
+        <createIndex tableName="bookings" indexName="idx_bookings_technician_id">
+            <column name="technician_id"/>
+        </createIndex>
+        <createIndex tableName="bookings" indexName="idx_bookings_service_id">
+            <column name="service_id"/>
+        </createIndex>
+        <createIndex tableName="bookings" indexName="idx_bookings_status">
+            <column name="status"/>
+        </createIndex>
+        <createIndex tableName="bookings" indexName="idx_bookings_scheduled_date">
+            <column name="scheduled_date"/>
+        </createIndex>
+        
+        <createIndex tableName="devices" indexName="idx_devices_brand">
+            <column name="brand"/>
+        </createIndex>
+        <createIndex tableName="devices" indexName="idx_devices_is_active">
+            <column name="is_active"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Seed enhanced services data -->
+    <changeSet id="007-001-seed-enhanced-services" author="system">
+        <!-- Clear existing services -->
+        <delete tableName="services"/>
+        
+        <!-- Screen Replacement Services -->
+        <insert tableName="services">
+            <column name="name" value="Screen Replacement - iPhone"/>
+            <column name="description" value="Professional iPhone screen replacement service. Includes new screen, adhesive, and testing."/>
+            <column name="price" value="1499.00"/>
+            <column name="category" value="Screen Replacement"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="60"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Screen Replacement - Samsung"/>
+            <column name="description" value="Professional Samsung screen replacement service. Includes new screen, adhesive, and testing."/>
+            <column name="price" value="1299.00"/>
+            <column name="category" value="Screen Replacement"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="75"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Screen Replacement - Other Android"/>
+            <column name="description" value="Professional Android screen replacement service for other brands. Includes new screen, adhesive, and testing."/>
+            <column name="price" value="1199.00"/>
+            <column name="category" value="Screen Replacement"/>
+            <column name="device_type" value="Android"/>
+            <column name="estimated_duration" value="90"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Battery Replacement Services -->
+        <insert tableName="services">
+            <column name="name" value="Battery Replacement - iPhone"/>
+            <column name="description" value="Professional iPhone battery replacement service. Includes new battery, adhesive, and testing."/>
+            <column name="price" value="999.00"/>
+            <column name="category" value="Battery Replacement"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Battery Replacement - Samsung"/>
+            <column name="description" value="Professional Samsung battery replacement service. Includes new battery, adhesive, and testing."/>
+            <column name="price" value="899.00"/>
+            <column name="category" value="Battery Replacement"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="60"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Battery Replacement - Other Android"/>
+            <column name="description" value="Professional Android battery replacement service for other brands. Includes new battery, adhesive, and testing."/>
+            <column name="price" value="799.00"/>
+            <column name="category" value="Battery Replacement"/>
+            <column name="device_type" value="Android"/>
+            <column name="estimated_duration" value="60"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Camera Repair Services -->
+        <insert tableName="services">
+            <column name="name" value="Camera Repair - iPhone"/>
+            <column name="description" value="Professional iPhone camera repair service. Includes camera module replacement and testing."/>
+            <column name="price" value="1299.00"/>
+            <column name="category" value="Camera Repair"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="90"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Camera Repair - Samsung"/>
+            <column name="description" value="Professional Samsung camera repair service. Includes camera module replacement and testing."/>
+            <column name="price" value="1199.00"/>
+            <column name="category" value="Camera Repair"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="90"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Camera Repair - Other Android"/>
+            <column name="description" value="Professional Android camera repair service for other brands. Includes camera module replacement and testing."/>
+            <column name="price" value="1099.00"/>
+            <column name="category" value="Camera Repair"/>
+            <column name="device_type" value="Android"/>
+            <column name="estimated_duration" value="90"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Speaker/Microphone Services -->
+        <insert tableName="services">
+            <column name="name" value="Speaker Repair - iPhone"/>
+            <column name="description" value="Professional iPhone speaker repair service. Includes speaker replacement and testing."/>
+            <column name="price" value="899.00"/>
+            <column name="category" value="Audio Repair"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="60"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Speaker Repair - Samsung"/>
+            <column name="description" value="Professional Samsung speaker repair service. Includes speaker replacement and testing."/>
+            <column name="price" value="799.00"/>
+            <column name="category" value="Audio Repair"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="60"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Microphone Repair - iPhone"/>
+            <column name="description" value="Professional iPhone microphone repair service. Includes microphone replacement and testing."/>
+            <column name="price" value="699.00"/>
+            <column name="category" value="Audio Repair"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Microphone Repair - Samsung"/>
+            <column name="description" value="Professional Samsung microphone repair service. Includes microphone replacement and testing."/>
+            <column name="price" value="599.00"/>
+            <column name="category" value="Audio Repair"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Charging Port Services -->
+        <insert tableName="services">
+            <column name="name" value="Charging Port Repair - iPhone"/>
+            <column name="description" value="Professional iPhone charging port repair service. Includes port replacement and testing."/>
+            <column name="price" value="1099.00"/>
+            <column name="category" value="Charging Repair"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="75"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Charging Port Repair - Samsung"/>
+            <column name="description" value="Professional Samsung charging port repair service. Includes port replacement and testing."/>
+            <column name="price" value="999.00"/>
+            <column name="category" value="Charging Repair"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="75"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Water Damage Services -->
+        <insert tableName="services">
+            <column name="name" value="Water Damage Repair - iPhone"/>
+            <column name="description" value="Professional iPhone water damage repair service. Includes cleaning, component replacement, and testing."/>
+            <column name="price" value="1999.00"/>
+            <column name="category" value="Water Damage"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="120"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Water Damage Repair - Samsung"/>
+            <column name="description" value="Professional Samsung water damage repair service. Includes cleaning, component replacement, and testing."/>
+            <column name="price" value="1799.00"/>
+            <column name="category" value="Water Damage"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="120"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <!-- Software Services -->
+        <insert tableName="services">
+            <column name="name" value="Software Repair - iPhone"/>
+            <column name="description" value="Professional iPhone software repair service. Includes iOS reinstallation, data recovery, and testing."/>
+            <column name="price" value="599.00"/>
+            <column name="category" value="Software Repair"/>
+            <column name="device_type" value="iPhone"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Software Repair - Samsung"/>
+            <column name="description" value="Professional Samsung software repair service. Includes Android reinstallation, data recovery, and testing."/>
+            <column name="price" value="499.00"/>
+            <column name="category" value="Software Repair"/>
+            <column name="device_type" value="Samsung"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+        
+        <insert tableName="services">
+            <column name="name" value="Software Repair - Other Android"/>
+            <column name="description" value="Professional Android software repair service for other brands. Includes Android reinstallation, data recovery, and testing."/>
+            <column name="price" value="399.00"/>
+            <column name="category" value="Software Repair"/>
+            <column name="device_type" value="Android"/>
+            <column name="estimated_duration" value="45"/>
+            <column name="is_active" value="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
